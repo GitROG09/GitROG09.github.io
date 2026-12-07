@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gitesh Patil | AI &amp; Data Science</title>
+<meta name="description" content="Portfolio of Gitesh Suryakant Patil: Python, LLM systems, NLP and data analytics.">
+<style>
+:root{--bg:#ffffff;--fg:#14202b;--mute:#5a6b7a;--card:#f4f7fa;--line:#dbe3ea;--acc:#0b6bcb}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1419;--fg:#e8eef3;--mute:#9db0bf;--card:#16202a;--line:#243241;--acc:#5cb0ff}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px;font-size:14px}
+header{padding:64px 0 32px}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.15;margin:0 0 8px}
+.tag{color:var(--mute);margin:0 0 20px;max-width:640px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);padding:8px 14px;border-radius:8px;font-size:14px;background:var(--card);color:var(--fg)}
+.btn.main{background:var(--acc);color:#fff;border-color:var(--acc)}
+section{padding:32px 0;border-top:1px solid var(--line)}
+h2{font-size:1.3rem;margin:0 0 16px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h3,.job h3{font-size:1.02rem;margin:0 0 4px}
+.meta{color:var(--mute);font-size:13px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mute)}
+.job{margin-bottom:18px}
+.job p{margin:4px 0}
+ul{padding-left:20px;margin:6px 0}
+footer{padding:24px 0 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header><div class="wrap">
+<h1>Gitesh Suryakant Patil</h1>
+<p class="tag">I build Python systems that use LLMs, NLP and data. Final-year B.E. student in AI &amp; Data Science (CGPA 8.59/10, graduating 2027), ML developer intern at vConstruct, based in Pune.</p>
+<div class="btns">
+<a class="btn main" href="https://github.com/GitROG09">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/gitesh-patil-507431280">LinkedIn</a>
+<a class="btn" href="mailto:giteshspatil905@gmail.com">Email</a>
+<a class="btn" href="Gitesh_Patil_Resume.pdf">Resume (PDF)</a>
+</div>
+</div></header>
+
+<section id="about"><div class="wrap">
+<h2>About</h2>
+<p>I work on document-processing and LLM tools in Python, from a redaction pipeline on Azure OpenAI to a multi-agent system with a full test suite. I also clean and analyze real data, and I have led a two-person student team.</p>
+<p>2nd place at the vConstruct Hackathon 2026, finalist at the Meta PyTorch/OpenEnv Hackathon, 1st place at Devclash, and winner of the National Robotics Competition at IIT Bombay.</p>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2>Experience</h2>
+<div class="job">
+<h3>Project Intern (ML Developer), vConstruct Private Limited</h3>
+<p class="meta">Jul 2026 to Dec 2026</p>
+<p>I write the Python for a tool that redacts and pseudonymizes sensitive data in construction drawings and documents, using Azure OpenAI, PyMuPDF and OCR, with a Streamlit screen for human review and batch runs.</p>
+</div>
+<div class="job">
+<h3>Data Analyst, Blood Warriors Foundation</h3>
+<p class="meta">Jan 2026 to Mar 2026</p>
+<p>I cleaned about 40,000 donor records in Python, classified them by their properties, explored the data, and delivered a dashboard and campaign reports.</p>
+</div>
+<div class="job">
+<h3>Power BI Intern, AICTE-Microsoft Elevate</h3>
+<p class="meta">Dec 2025 to Jan 2026</p>
+<p>I completed training on Power BI, dashboards and data visualization, with Microsoft Learn modules and project work.</p>
+</div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<div class="grid">
+<div class="card">
+<h3>MEDHA</h3>
+<p class="meta">Multi-agent LLM system</p>
+<p>A planner splits a task into specialist subtasks, a scheduler runs them under concurrency and time limits, and an LLM reviewer labels each claim accepted, rejected, needs revision or unverifiable. Runs on Groq and Google Gemini models, is exposed as an MCP server, and has 390 pytest tests.</p>
+<div class="chips"><span class="chip">Python</span><span class="chip">MCP</span><span class="chip">Pydantic</span><span class="chip">Pytest</span></div>
+<p><a href="https://github.com/GitROG09/MEDHA">View on GitHub</a></p>
+</div>
+<div class="card">
+<h3>Construction Document Redaction</h3>
+<p class="meta">vConstruct internship project</p>
+<p>Finds and redacts sensitive information in construction documents while keeping the technical content. It pseudonymizes data, removes metadata, verifies its outputs and quarantines failures for review.</p>
+<div class="chips"><span class="chip">Azure OpenAI</span><span class="chip">PyMuPDF</span><span class="chip">OCR</span><span class="chip">Streamlit</span></div>
+</div>
+<div class="card">
+<h3>RecruitIQ</h3>
+<p class="meta">Team lead, team of 2</p>
+<p>A ranking engine that scores candidates on six dimensions, including semantic similarity from Sentence Transformers embeddings, with adjustable weights, an explainable score breakdown and a Streamlit and Plotly dashboard.</p>
+<div class="chips"><span class="chip">Python</span><span class="chip">Sentence Transformers</span><span class="chip">Streamlit</span><span class="chip">Plotly</span></div>
+<p><a href="https://github.com/GitROG09/RecruitIQ">View on GitHub</a></p>
+</div>
+<div class="card">
+<h3>Construction Drawing Classifier</h3>
+<p class="meta">vConstruct Hackathon 2026, 2nd place</p>
+<p>Built solo in 12 hours. It sorts drawing PDFs into six disciplines with a confidence score, and redacts names, phone numbers, email IDs and project IDs.</p>
+<div class="chips"><span class="chip">Python</span><span class="chip">NLP</span><span class="chip">NER</span><span class="chip">Regex</span></div>
+</div>
+</div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Skills</h2>
+<div class="grid">
+<div class="card"><h3>Languages</h3><p>Python, C++, JavaScript, SQL (basics)</p></div>
+<div class="card"><h3>AI and ML</h3><p>LLM APIs, Azure OpenAI, Generative AI, NLP, NER, Sentence Transformers, Scikit-learn, Multi-agent systems, MCP</p></div>
+<div class="card"><h3>Data</h3><p>Pandas, NumPy, Matplotlib, Plotly, Power BI, exploratory data analysis</p></div>
+<div class="card"><h3>Tools</h3><p>Git, GitHub, Docker, Azure, Pytest, Streamlit</p></div>
+</div>
+</div></section>
+
+<section id="education"><div class="wrap">
+<h2>Education</h2>
+<p><strong>B.E. in Artificial Intelligence and Data Science</strong>, Dr. D. Y. Patil Institute of Technology, Pimpri, Pune. 2023 to 2027, CGPA 8.59/10.</p>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2>Contact</h2>
+<p><a href="mailto:giteshspatil905@gmail.com">giteshspatil905@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/gitesh-patil-507431280">LinkedIn</a> &middot; <a href="https://github.com/GitROG09">GitHub</a></p>
+</div></section>
+
+<footer><div class="wrap">&copy; Gitesh Suryakant Patil</div></footer>
+</body>
+</html>
