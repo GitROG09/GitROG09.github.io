@@ -4,7 +4,9 @@ import { content } from "./content";
 import { HomePage } from "./pages/HomePage";
 
 const CaseStudyPage = lazy(() => import("./pages/CaseStudyPage").then((module) => ({ default: module.CaseStudyPage })));
-const StyleGuidePage = lazy(() => import("./pages/StyleGuidePage").then((module) => ({ default: module.StyleGuidePage })));
+const StyleGuidePage = import.meta.env.DEV
+  ? lazy(() => import("./pages/StyleGuidePage").then((module) => ({ default: module.StyleGuidePage })))
+  : null;
 
 type Theme = "dark" | "light";
 
@@ -70,7 +72,7 @@ export function App() {
     const project = content.projects.find((item) => path === `/work/${item.slug}`);
     const title = project
       ? `${project.name} | ${content.identity.name}`
-      : path === "/style"
+      : import.meta.env.DEV && path === "/style"
         ? `Style guide | ${content.identity.name}`
         : `${content.identity.name} — AI & Data Science`;
     const description = project?.summary ?? content.identity.roleLine;
@@ -109,9 +111,11 @@ export function App() {
               <span>Gitesh Patil</span>
             </Link>
             <div className="nav-actions">
-              <Link className="nav-link" to="/style" aria-current={pathname.replace(/\/+$/, "") === "/style" ? "page" : undefined}>
-                Style guide
-              </Link>
+              {import.meta.env.DEV && (
+                <Link className="nav-link" to="/style" aria-current={pathname.replace(/\/+$/, "") === "/style" ? "page" : undefined}>
+                  Style guide
+                </Link>
+              )}
               <ThemeToggle
                 theme={theme}
                 onToggle={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -125,8 +129,8 @@ export function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/work/:slug" element={<CaseStudyPage />} />
-              <Route path="/style" element={<StyleGuidePage />} />
-              <Route path="*" element={<Navigate to="/style" replace />} />
+              {StyleGuidePage && <Route path="/style" element={<StyleGuidePage />} />}
+              <Route path="*" element={<Navigate to={import.meta.env.DEV ? "/style" : "/"} replace />} />
             </Routes>
           </Suspense>
         </main>

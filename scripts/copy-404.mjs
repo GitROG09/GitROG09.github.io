@@ -8,14 +8,11 @@ const source = readFileSync("src/content.ts", "utf8");
 const { code: javascript } = await transformWithOxc(source, "src/content.ts");
 const { content } = await import(`data:text/javascript;base64,${Buffer.from(javascript).toString("base64")}`);
 const template = readFileSync("dist/index.html", "utf8");
-const pages = [
-  { path: "style", title: "Style guide", description: content.identity.roleLine },
-  ...content.projects.map((project) => ({
-    path: `work/${project.slug}`,
-    title: project.name,
-    description: project.summary,
-  })),
-];
+const pages = content.projects.map((project) => ({
+  path: `work/${project.slug}`,
+  title: project.name,
+  description: project.summary,
+}));
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 for (const page of pages) {
