@@ -1,11 +1,17 @@
 import { Link } from "react-router-dom";
 import { content } from "../content";
 import { PipelineDiagram } from "./PipelineDiagram";
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { useSpatial } from "./SpatialContext";
 
 export function SelectedWork() {
   const { ready, hovered, setHovered, selected, setSelected, interaction } = useSpatial();
+  const [chooserOpen, setChooserOpen] = useState(false);
+  const chooserRef = useRef<HTMLButtonElement>(null);
+  const selectedSlug = selected ?? content.projects[0].slug;
+  const hoveredProject = interaction.current.inside && hovered === interaction.current.hit
+    ? content.projects.find((project) => project.slug === hovered)
+    : undefined;
   const drag = useRef({ x: 0, y: 0, startX: 0, startY: 0, moved: false });
   useEffect(() => () => {
     setHovered(null);
@@ -19,6 +25,9 @@ export function SelectedWork() {
     interaction.current.x = event.clientX;
     interaction.current.y = event.clientY;
     interaction.current.inside = true;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--tooltip-x", `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty("--tooltip-y", `${event.clientY - bounds.top}px`);
     if (interaction.current.dragging) {
       const dx = event.clientX - drag.current.x;
       const dy = event.clientY - drag.current.y;
@@ -67,19 +76,48 @@ export function SelectedWork() {
                 interaction.current.hit = null;
                 if (!interaction.current.dragging) setHovered(null);
               }}
-            />
+            >
+              {hoveredProject && !interaction.current.dragging && (
+                <span className="constellation-tooltip">{hoveredProject.name}</span>
+              )}
+            </div>
             <div className="constellation-controls" role="group" aria-label="Focus a project in the 3D constellation">
               <p className="constellation-hint">Drag to orbit · Select a project to focus</p>
-              <div className="constellation-buttons">
+              <button
+                ref={chooserRef}
+                className="constellation-chooser"
+                type="button"
+                disabled={ready !== true}
+                aria-expanded={chooserOpen}
+                aria-controls="constellation-projects"
+                onClick={() => setChooserOpen(!chooserOpen)}
+              >
+                Choose project
+              </button>
+              <div
+                id="constellation-projects"
+                className="constellation-buttons"
+                hidden={!chooserOpen}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    setChooserOpen(false);
+                    chooserRef.current?.focus();
+                  }
+                }}
+              >
                 {content.projects.map((project) => (
                   <button
                     type="button"
                     key={project.slug}
                     disabled={ready !== true}
-                    aria-pressed={selected === project.slug}
+                    aria-pressed={selectedSlug === project.slug}
                     onFocus={() => setHovered(project.slug)}
                     onBlur={() => setHovered(null)}
-                    onClick={() => setSelected(selected === project.slug ? null : project.slug)}
+                    onClick={() => {
+                      setSelected(project.slug);
+                      setChooserOpen(false);
+                      chooserRef.current?.focus();
+                    }}
                   >
                     {project.name}
                   </button>
@@ -90,7 +128,7 @@ export function SelectedWork() {
         )}
         <div className="work-list">
           {content.projects.map((project, index) => (
-            <div className="spatial-card" key={project.slug}>
+            <div className="spatial-card" key={project.slug} hidden={ready === true && selectedSlug !== project.slug}>
               <article
                 className="work-card"
                 data-reveal

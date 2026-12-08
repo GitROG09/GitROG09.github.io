@@ -1,4 +1,5 @@
 import { createContext, useContext, useRef, useState, type ReactNode, type RefObject } from "react";
+import { content } from "../content";
 
 export type SceneInteraction = {
   x: number;
@@ -26,7 +27,7 @@ const SpatialContext = createContext<SpatialState | null>(null);
 export function SpatialProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState<boolean | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(content.projects[0].slug);
   const interaction = useRef<SceneInteraction>({
     x: 0, y: 0, inside: false, dragging: false, orbitX: 0, orbitY: 0, hit: null, pick: null,
   });

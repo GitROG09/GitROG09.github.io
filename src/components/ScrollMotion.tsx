@@ -3,12 +3,14 @@ import { useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useSpatial } from "./SpatialContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function ScrollMotion({ reducedMotion }: { reducedMotion: boolean }) {
   const lenisRef = useRef<Lenis | null>(null);
   const { pathname, hash } = useLocation();
+  const { ready, selected } = useSpatial();
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -36,7 +38,7 @@ export default function ScrollMotion({ reducedMotion }: { reducedMotion: boolean
   useEffect(() => {
     if (reducedMotion || pathname !== "/") return;
     const context = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>(".hero-content, .work-heading, .spatial-card, .portfolio-section").forEach((panel) => {
+      gsap.utils.toArray<HTMLElement>(".hero-content, .work-heading, .spatial-card:not([hidden]), .portfolio-section").forEach((panel) => {
         const timeline = gsap.timeline({
           scrollTrigger: {
             trigger: panel,
@@ -62,7 +64,7 @@ export default function ScrollMotion({ reducedMotion }: { reducedMotion: boolean
       window.cancelAnimationFrame(frame);
       context.revert();
     };
-  }, [pathname, reducedMotion]);
+  }, [pathname, reducedMotion, ready, selected]);
 
   useEffect(() => {
     if (reducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
