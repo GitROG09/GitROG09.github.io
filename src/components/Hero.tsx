@@ -1,9 +1,8 @@
-import { Link } from "react-router-dom";
 import { content } from "../content";
 import { Redact } from "./Redact";
 
 export function Hero() {
-  const { identity, education, projects } = content;
+  const { identity, education } = content;
 
   return (
     <section className="hero" aria-labelledby="hero-heading">
@@ -28,11 +27,6 @@ export function Hero() {
           <a href="#work">Projects <span aria-hidden="true">↗</span></a>
           <a href="#experience">Experience <span aria-hidden="true">↗</span></a>
           <a href="#skills">Skills <span aria-hidden="true">↗</span></a>
-          {projects.map((project) => (
-            <Link key={project.slug} to={`/work/${project.slug}`}>
-              {project.name} <span aria-hidden="true">↗</span>
-            </Link>
-          ))}
         </nav>
       </div>
     </section>
