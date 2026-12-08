@@ -1,14 +1,32 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { content } from "./content";
 import { HomePage } from "./pages/HomePage";
 
 const CaseStudyPage = lazy(() => import("./pages/CaseStudyPage").then((module) => ({ default: module.CaseStudyPage })));
+const Scene3D = lazy(() => import("./components/Scene3D"));
+const ScrollMotion = lazy(() => import("./components/ScrollMotion"));
 const StyleGuidePage = import.meta.env.DEV
   ? lazy(() => import("./pages/StyleGuidePage").then((module) => ({ default: module.StyleGuidePage })))
   : null;
 
 type Theme = "dark" | "light";
+class EnhancementBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch(error: Error) {
+    console.warn("A visual enhancement could not be loaded; the portfolio remains available.", error);
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 const navigation = [
   ["work", "Projects"],
   ["experience", "Experience"],
@@ -54,9 +72,17 @@ export function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const mainRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     if (!mainRef.current || typeof IntersectionObserver === "undefined") return;
@@ -164,6 +190,16 @@ export function App() {
 
   return (
     <>
+      <EnhancementBoundary>
+        <Suspense fallback={null}>
+          <Scene3D theme={theme} reducedMotion={reducedMotion} pathname={pathname} />
+        </Suspense>
+      </EnhancementBoundary>
+      <EnhancementBoundary>
+        <Suspense fallback={null}>
+          <ScrollMotion reducedMotion={reducedMotion} />
+        </Suspense>
+      </EnhancementBoundary>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
