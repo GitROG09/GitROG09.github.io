@@ -8,16 +8,19 @@ const source = readFileSync("src/content.ts", "utf8");
 const { code: javascript } = await transformWithOxc(source, "src/content.ts");
 const { content } = await import(`data:text/javascript;base64,${Buffer.from(javascript).toString("base64")}`);
 const template = readFileSync("dist/index.html", "utf8");
-const pages = content.projects.map((project) => ({
-  path: `work/${project.slug}`,
-  title: project.name,
-  description: project.summary,
-}));
+const pages = content.projects.flatMap((project) =>
+  ["work", "projects"].map((prefix) => ({
+    path: `${prefix}/${project.slug}`,
+    canonicalPath: `work/${project.slug}`,
+    title: project.name,
+    description: project.summary,
+  })),
+);
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 for (const page of pages) {
   const title = `${page.title} | ${content.identity.name}`;
-  const url = `https://gitrog09.github.io/${page.path}/`;
+  const url = `https://gitrog09.github.io/${page.canonicalPath}/`;
   const titleTag = /<title>[^<]*<\/title>/;
   const canonicalTag = /<link rel="canonical" href="[^"]*" \/>/;
   if (!titleTag.test(template) || !canonicalTag.test(template)) throw new Error("Missing title or canonical link");
