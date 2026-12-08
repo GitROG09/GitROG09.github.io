@@ -193,7 +193,7 @@ export function App() {
         <main id="main-content" className="site-main" ref={mainRef} tabIndex={-1}>
           <Suspense fallback={<div className="route-loading" aria-busy="true" />}>
             <Routes>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={<HomePage theme={theme} />} />
               <Route path="/work/:slug" element={<CaseStudyPage />} />
               {StyleGuidePage && <Route path="/style" element={<StyleGuidePage />} />}
               <Route path="*" element={<Navigate to={import.meta.env.DEV ? "/style" : "/"} replace />} />

@@ -12,16 +12,20 @@
     "@fontsource-variable/fraunces": "latest",
     "@fontsource-variable/inter": "latest",
     "@fontsource/jetbrains-mono": "latest",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
     "@tailwindcss/vite": "latest",
     "framer-motion": "latest",
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "latest",
-    "tailwindcss": "latest"
+    "tailwindcss": "latest",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "@types/three": "0.187.0",
     "@vitejs/plugin-react": "latest",
     "typescript": "latest",
     "vite": "latest"

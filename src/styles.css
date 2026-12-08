@@ -318,6 +318,124 @@ a {
   width: 100%;
 }
 
+.workspace-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.workspace-copy .hero-heading {
+  max-width: none;
+}
+
+.workspace {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  align-self: center;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-bg-alt);
+}
+
+.workspace-visual {
+  position: relative;
+  height: clamp(20rem, 35vw, 28rem);
+  overflow: hidden;
+  background: var(--color-bg-alt);
+}
+
+.workspace-visual::before {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  content: "";
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.workspace-visual canvas {
+  display: block;
+}
+
+.workspace-visual > .agent-graph {
+  position: relative;
+  height: 100%;
+}
+
+.workspace-graph {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 7rem;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.workspace-overlay {
+  padding: var(--space-6);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.workspace-overlay > .eyebrow {
+  margin-bottom: var(--space-4);
+}
+
+.workspace-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.workspace-panels a {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+  font-size: var(--type-sm);
+  line-height: 1.35;
+  transition: border-color 180ms ease-out, background-color 180ms ease-out;
+}
+
+.workspace-panels a:hover {
+  border-color: var(--color-accent);
+  background: var(--color-bg);
+}
+
+.workspace-panels a span {
+  color: var(--color-accent-text);
+}
+
+.workspace-controls {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-4);
+  left: var(--space-4);
+}
+
+.workspace-controls button {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--type-xs);
+}
+
+.workspace-controls button:hover {
+  color: var(--color-text);
+}
+
 .hero-label {
   max-width: 46rem;
   line-height: 1.7;
@@ -1419,6 +1537,19 @@ p {
     flex-direction: column;
     align-items: stretch;
     padding-block: var(--space-16);
+  }
+
+  .workspace-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-visual {
+    height: 18rem;
+  }
+
+  .workspace-graph {
+    display: none;
   }
 
   .hero-heading {
