@@ -44,7 +44,6 @@ Foundations: data structures and algorithms, object-oriented programming, linear
 ## Achievements
 2nd Place, vConstruct Hackathon 2026 (individual)
 Finalist, Meta PyTorch/OpenEnv Hackathon (Scaler School of Technology)
-1st Place, Devclash Hackathon (team, 24-hour)
 Winner, National Robotics Competition (NRC), IIT Bombay
 Participated in hackathons and technical competitions
 
@@ -56,9 +55,6 @@ ATL Trainer, Atal Tinkering Labs (NITI Aayog): trained students in Arduino, elec
 ## Education
 B.E. in Artificial Intelligence and Data Science, Dr. D. Y. Patil Institute of Technology, Pimpri, Pune. 2023 to 2027. Expected graduation: 2027. CGPA 8.59/10.
 12th (MSBSHSE), 2023: 85%. 10th (MSBSHSE), 2021: 96.20%.
-
-## Certifications
-Data Analytics Job Simulation (Deloitte), Planning Generative AI (Amazon Web Services), Data Visualization (Forage), Introduction to Data Science (Simplilearn), MS-CIT.
 
 ## Never show
 Phone, addresses, date of birth, marital status, EVRO, The Developers Arena, client names, API costs or model price comparisons.

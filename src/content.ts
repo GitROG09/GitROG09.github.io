@@ -183,7 +183,6 @@ export const content = {
   achievements: [
     "2nd Place, vConstruct Hackathon 2026 (individual)",
     "Finalist, Meta PyTorch/OpenEnv Hackathon (Scaler School of Technology)",
-    "1st Place, Devclash Hackathon (team, 24-hour)",
     "Winner, National Robotics Competition (NRC), IIT Bombay",
     "Participated in hackathons and technical competitions",
   ],
@@ -203,11 +202,4 @@ export const content = {
       "10th (MSBSHSE), 2021: 96.20%",
     ],
   },
-  certifications: [
-    "Data Analytics Job Simulation (Deloitte)",
-    "Planning Generative AI (Amazon Web Services)",
-    "Data Visualization (Forage)",
-    "Introduction to Data Science (Simplilearn)",
-    "MS-CIT",
-  ],
 } as const;

@@ -16,7 +16,6 @@ const navigation = [
   ["skills", "Skills"],
   ["achievements", "Achievements"],
   ["education", "Education"],
-  ["certifications", "Certifications"],
   ["contact", "Contact"],
 ] as const;
 

@@ -10,7 +10,7 @@ function SectionHeading({ id, label, title }: { id: string; label: string; title
 }
 
 export function PortfolioSections() {
-  const { identity, about, experience, skills, achievements, leadership, education, certifications } = content;
+  const { identity, about, experience, skills, achievements, leadership, education } = content;
 
   return (
     <>
@@ -93,15 +93,8 @@ export function PortfolioSections() {
         </div>
       </section>
 
-      <section className="portfolio-section" id="certifications" aria-labelledby="certifications-heading">
-        <SectionHeading id="certifications-heading" label="08 / CERTIFICATIONS" title="Certifications" />
-        <ul className="certification-list" data-reveal>
-          {certifications.map((entry) => <li key={entry}>{entry}</li>)}
-        </ul>
-      </section>
-
       <section className="portfolio-section contact-section" id="contact" aria-labelledby="contact-heading">
-        <SectionHeading id="contact-heading" label="09 / CONTACT" title="Contact" />
+        <SectionHeading id="contact-heading" label="08 / CONTACT" title="Contact" />
         <div className="contact-content" data-reveal>
           <a className="contact-email" href={`mailto:${identity.links.email}`}>{identity.links.email}</a>
           <div className="contact-links">
