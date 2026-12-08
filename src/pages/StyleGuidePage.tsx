@@ -1,23 +1,23 @@
 import { motion, useReducedMotion } from "framer-motion";
 
 const darkColors = [
-  ["Background", "#080B14"],
-  ["Surface", "#131B2B"],
-  ["Border", "#94A3B826"],
-  ["Text", "#F8FAFC"],
-  ["Muted", "#A1AFC3"],
-  ["Accent", "#3B82F6"],
-  ["Signal", "#22D3EE"],
+  ["Background", "#070B16"],
+  ["Surface", "#111C31"],
+  ["Border", "#24324A"],
+  ["Text", "#F3F6FC"],
+  ["Muted", "#A4B1C5"],
+  ["Accent", "#5B8CFF"],
+  ["Signal", "#42D6E8"],
 ] as const;
 
 const lightColors = [
-  ["Background", "#F4F7FC"],
+  ["Background", "#F3F6FC"],
   ["Surface", "#FFFFFF"],
-  ["Border", "#4755693B"],
-  ["Text", "#101828"],
-  ["Muted", "#526079"],
-  ["Accent", "#2563EB"],
-  ["Signal", "#0E7490"],
+  ["Border", "#C9D4E4"],
+  ["Text", "#111C31"],
+  ["Muted", "#526179"],
+  ["Accent", "#234BB4"],
+  ["Signal", "#0E7180"],
 ] as const;
 
 function ColorSwatches({

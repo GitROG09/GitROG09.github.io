@@ -9,13 +9,24 @@ const StyleGuidePage = import.meta.env.DEV
   : null;
 
 type Theme = "dark" | "light";
+const navigation = [
+  ["work", "Work"],
+  ["experience", "Experience"],
+  ["about", "About"],
+  ["skills", "Skills"],
+  ["achievements", "Achievements"],
+  ["education", "Education"],
+  ["certifications", "Certifications"],
+  ["contact", "Contact"],
+] as const;
 
 function getInitialTheme(): Theme {
-  const savedTheme = window.localStorage.getItem("portfolio-theme");
-  if (savedTheme === "light" || savedTheme === "dark") {
-    return savedTheme;
+  try {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+  } catch (error) {
+    console.warn("Theme preference could not be read from storage.", error);
   }
-
   return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
@@ -42,7 +53,10 @@ function ThemeToggle({
 
 export function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const mainRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
@@ -60,12 +74,30 @@ export function App() {
   }, [pathname]);
 
   useEffect(() => {
-    if (hash === "#work") {
-      document.getElementById("work")?.scrollIntoView({ behavior: "instant" });
+    if (pathname === "/" && hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
     } else {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
   }, [pathname, hash]);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const updateActiveSection = () => {
+      let active = "";
+      for (const [id] of navigation) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= 130) active = id;
+      }
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        active = "contact";
+      }
+      setActiveSection(active);
+    };
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    return () => window.removeEventListener("scroll", updateActiveSection);
+  }, [pathname]);
 
   useEffect(() => {
     const path = pathname.replace(/\/+$/, "") || "/";
@@ -74,7 +106,7 @@ export function App() {
       ? `${project.name} | ${content.identity.name}`
       : import.meta.env.DEV && path === "/style"
         ? `Style guide | ${content.identity.name}`
-        : `${content.identity.name} — AI & Data Science`;
+        : `${content.identity.name} | Applied AI & Data Science`;
     const description = project?.summary ?? content.identity.roleLine;
     const url = `https://gitrog09.github.io${path === "/" ? "/" : `${path}/`}`;
     document.title = title;
@@ -92,8 +124,12 @@ export function App() {
     document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "light" ? "#F4F7FC" : "#080B14");
-    window.localStorage.setItem("portfolio-theme", theme);
+      ?.setAttribute("content", theme === "light" ? "#F3F6FC" : "#070B16");
+    try {
+      window.localStorage.setItem("portfolio-theme", theme);
+    } catch (error) {
+      console.warn("Theme preference could not be saved to storage.", error);
+    }
   }, [theme]);
 
   return (
@@ -103,13 +139,34 @@ export function App() {
       </a>
       <div className="site-shell">
         <header className="site-header">
-          <nav className="site-nav" aria-label="Main navigation">
-            <Link className="wordmark" to="/" aria-label="Gitesh Patil home">
+          <nav className="site-nav" aria-label="Main navigation" onKeyDown={(event) => {
+            if (event.key === "Escape" && menuOpen) {
+              setMenuOpen(false);
+              menuButtonRef.current?.focus();
+            }
+          }}>
+            <Link className="wordmark" to="/" aria-label="Gitesh Patil home" onClick={() => setMenuOpen(false)}>
               <span className="wordmark-mark" aria-hidden="true">
                 GP
               </span>
               <span>Gitesh Patil</span>
             </Link>
+            <div className={`nav-section-links${menuOpen ? " is-open" : ""}`} id="section-navigation">
+              {navigation.map(([id, label]) => (
+                <Link
+                  className="nav-link"
+                  key={id}
+                  to={`/#${id}`}
+                  aria-current={pathname === "/" && activeSection === id ? "location" : undefined}
+                  onClick={() => {
+                    setMenuOpen(false);
+                    if (pathname === "/") document.getElementById(id)?.scrollIntoView();
+                  }}
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
             <div className="nav-actions">
               {import.meta.env.DEV && (
                 <Link className="nav-link" to="/style" aria-current={pathname.replace(/\/+$/, "") === "/style" ? "page" : undefined}>
@@ -120,6 +177,16 @@ export function App() {
                 theme={theme}
                 onToggle={() => setTheme(theme === "dark" ? "light" : "dark")}
               />
+              <button
+                ref={menuButtonRef}
+                className="nav-menu-button"
+                type="button"
+                aria-controls="section-navigation"
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen(!menuOpen)}
+              >
+                {menuOpen ? "Close" : "Menu"}
+              </button>
             </div>
           </nav>
         </header>

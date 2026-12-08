@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080B14" />
+    <meta name="theme-color" content="#070B16" />
     <meta
       name="description"
-      content="Portfolio and work of Gitesh Suryakant Patil, an AI and Data Science student building LLM systems, NLP pipelines and data tools in Python."
+      content="AI & Data Science Engineer specializing in Machine Learning, Applied AI and Data Science"
     />
     <link rel="canonical" href="https://gitrog09.github.io/" />
     <meta property="og:type" content="website" />
@@ -16,29 +16,35 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Gitesh Suryakant Patil — AI & Data Science" />
-    <meta property="og:title" content="Gitesh Suryakant Patil — AI & Data Science" />
+    <meta property="og:title" content="Gitesh Suryakant Patil | Applied AI & Data Science" />
     <meta
       property="og:description"
-      content="AI and Data Science student building LLM systems, NLP pipelines and data tools in Python."
+      content="AI & Data Science Engineer specializing in Machine Learning, Applied AI and Data Science"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://gitrog09.github.io/social-card.png" />
-    <meta name="twitter:title" content="Gitesh Suryakant Patil — AI & Data Science" />
+    <meta name="twitter:image:alt" content="Gitesh Suryakant Patil — AI & Data Science" />
+    <meta name="twitter:title" content="Gitesh Suryakant Patil | Applied AI & Data Science" />
     <meta
       name="twitter:description"
-      content="AI and Data Science student building LLM systems, NLP pipelines and data tools in Python."
+      content="AI & Data Science Engineer specializing in Machine Learning, Applied AI and Data Science"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <title>Gitesh Suryakant Patil — AI & Data Science</title>
+    <title>Gitesh Suryakant Patil | Applied AI &amp; Data Science</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Gitesh Suryakant Patil",
-        "jobTitle": "AI & Data Science student",
-        "description": "AI & Data Science student building LLM systems, NLP pipelines and data tools in Python",
+        "jobTitle": "AI & Data Science Engineer",
+        "description": "AI & Data Science Engineer specializing in Machine Learning, Applied AI and Data Science",
+        "knowsAbout": ["Python", "LLM systems", "natural language processing", "data science"],
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Dr. D. Y. Patil Institute of Technology"
+        },
         "email": "giteshspatil905@gmail.com",
         "address": {
           "@type": "PostalAddress",
@@ -55,7 +61,12 @@
     <script>
       (() => {
         try {
-          const saved = localStorage.getItem("portfolio-theme");
+          let saved = null;
+          try {
+            saved = localStorage.getItem("portfolio-theme");
+          } catch (error) {
+            console.warn("Theme preference could not be read from storage.", error);
+          }
           const theme =
             saved === "light" || saved === "dark"
               ? saved
@@ -65,9 +76,9 @@
           document.documentElement.dataset.theme = theme;
           document
             .querySelector('meta[name="theme-color"]')
-            ?.setAttribute("content", theme === "light" ? "#F4F7FC" : "#080B14");
-        } catch {
-          document.documentElement.dataset.theme = "dark";
+            ?.setAttribute("content", theme === "light" ? "#F3F6FC" : "#070B16");
+        } catch (error) {
+          console.warn("Theme initialization failed.", error);
         }
       })();
     </script>

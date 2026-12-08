@@ -46,6 +46,13 @@ export function CaseStudyPage() {
           <h2 id="built-heading">What I built</h2>
           <ul>{project.caseStudy.built.map((item) => <li key={item}>{item}</li>)}</ul>
         </section>
+        {"testing" in project.caseStudy && (
+          <section className="case-section" aria-labelledby="testing-heading">
+            <h2 id="testing-heading">Testing</h2>
+            <p>{project.caseStudy.testing}</p>
+          </section>
+        )}
+        {/* TODO: Add verified project challenges, testing details, limitations and approved visual evidence. */}
         {"limits" in project && (
           <section className="case-section" aria-labelledby="limits-heading">
             <h2 id="limits-heading">Honest limits</h2>

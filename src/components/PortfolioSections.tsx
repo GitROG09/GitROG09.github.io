@@ -10,19 +10,21 @@ function SectionHeading({ id, label, title }: { id: string; label: string; title
 }
 
 export function PortfolioSections() {
-  const { identity, experience, skills, achievements, leadership, education } = content;
+  const { identity, about, experience, skills, achievements, leadership, education, certifications } = content;
 
   return (
     <>
       <section className="portfolio-section" id="experience" aria-labelledby="experience-heading">
         <SectionHeading id="experience-heading" label="02 / EXPERIENCE" title="Experience" />
         <ol className="timeline">
-          {experience.map((entry) => (
-            <li className="timeline-entry" key={entry.role} data-reveal>
+          {experience.map((entry, index) => (
+            <li className={`timeline-entry${index === 0 ? " timeline-featured" : ""}`} key={entry.role} data-reveal>
               <p className="timeline-date">{entry.period}</p>
               <div className="timeline-content">
                 <h3>{entry.role}</h3>
                 <p className="timeline-organization">{entry.organization}</p>
+                {"status" in entry && <p className="experience-type">{entry.status}</p>}
+                {entry.role === "Power BI Intern" && <p className="experience-type">Training program</p>}
                 <p className="entry-description">{entry.description}</p>
               </div>
             </li>
@@ -30,8 +32,13 @@ export function PortfolioSections() {
         </ol>
       </section>
 
+      <section className="portfolio-section" id="about" aria-labelledby="about-heading">
+        <SectionHeading id="about-heading" label="03 / ABOUT" title="About" />
+        <p className="about-copy" data-reveal>{about}</p>
+      </section>
+
       <section className="portfolio-section" id="skills" aria-labelledby="skills-heading">
-        <SectionHeading id="skills-heading" label="03 / CAPABILITIES" title="Skills" />
+        <SectionHeading id="skills-heading" label="04 / CAPABILITIES" title="Skills" />
         <div className="capability-map">
           {Object.entries(skills).map(([group, items]) => (
             <div className="capability-group" key={group} data-reveal>
@@ -45,7 +52,7 @@ export function PortfolioSections() {
       </section>
 
       <section className="portfolio-section" id="achievements" aria-labelledby="achievements-heading">
-        <SectionHeading id="achievements-heading" label="04 / RECOGNITION" title="Achievements" />
+        <SectionHeading id="achievements-heading" label="05 / RECOGNITION" title="Achievements" />
         <ul className="achievement-list">
           {achievements.map((achievement) => (
             <li key={achievement} data-reveal>
@@ -57,7 +64,7 @@ export function PortfolioSections() {
       </section>
 
       <section className="portfolio-section" id="leadership" aria-labelledby="leadership-heading">
-        <SectionHeading id="leadership-heading" label="05 / LEADERSHIP" title="Leadership" />
+        <SectionHeading id="leadership-heading" label="06 / LEADERSHIP" title="Leadership" />
         <div className="leadership-list">
           {leadership.map((entry) => {
             const [role, ...description] = entry.split(": ");
@@ -72,7 +79,7 @@ export function PortfolioSections() {
       </section>
 
       <section className="portfolio-section" id="education" aria-labelledby="education-heading">
-        <SectionHeading id="education-heading" label="06 / EDUCATION" title="Education" />
+        <SectionHeading id="education-heading" label="07 / EDUCATION" title="Education" />
         <div className="education-content" data-reveal>
           <p className="timeline-date">{education.period}</p>
           <div>
@@ -86,14 +93,21 @@ export function PortfolioSections() {
         </div>
       </section>
 
+      <section className="portfolio-section" id="certifications" aria-labelledby="certifications-heading">
+        <SectionHeading id="certifications-heading" label="08 / CERTIFICATIONS" title="Certifications" />
+        <ul className="certification-list" data-reveal>
+          {certifications.map((entry) => <li key={entry}>{entry}</li>)}
+        </ul>
+      </section>
+
       <section className="portfolio-section contact-section" id="contact" aria-labelledby="contact-heading">
-        <SectionHeading id="contact-heading" label="07 / CONTACT" title="Contact" />
+        <SectionHeading id="contact-heading" label="09 / CONTACT" title="Contact" />
         <div className="contact-content" data-reveal>
           <a className="contact-email" href={`mailto:${identity.links.email}`}>{identity.links.email}</a>
           <div className="contact-links">
             <a className="button button-secondary" href={identity.links.github}>GitHub <span aria-hidden="true">↗</span></a>
             <a className="button button-secondary" href={identity.links.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
-            <a className="button button-secondary" href={identity.resume}>Resume <span aria-hidden="true">↗</span></a>
+            <a className="button button-secondary" href={identity.resume} download>Download resume <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>

@@ -16,12 +16,16 @@ export function SelectedWork() {
               <p className="work-index">{String(index + 1).padStart(2, "0")} / {project.subtitle}</p>
               <h3><Link className="work-title-link" to={`/work/${project.slug}`}>{project.name}</Link></h3>
               <p className="work-summary">{project.summary}</p>
+              <p className="work-contribution"><span>Contribution / </span>{project.caseStudy.built[0]}</p>
               <div className="tag-row" aria-label={`${project.name} technologies`}>
                 {project.stack.map((item) => <span className="tag" key={item}>{item}</span>)}
               </div>
-              <Link className="work-link" to={`/work/${project.slug}`} aria-label={`View ${project.name} case study`}>
-                View case study <span aria-hidden="true">↗</span>
-              </Link>
+              <div className="work-actions">
+                <Link className="work-link" to={`/work/${project.slug}`} aria-label={`View ${project.name} case study`}>
+                  View case study <span aria-hidden="true">↗</span>
+                </Link>
+                {"repository" in project && <a className="work-link" href={project.repository} aria-label={`View ${project.name} repository`}>Repository <span aria-hidden="true">↗</span></a>}
+              </div>
             </div>
             <div className="work-diagram">
               <p className="diagram-label">SYSTEM / FLOW</p>

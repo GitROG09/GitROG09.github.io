@@ -2,7 +2,7 @@ export const content = {
   identity: {
     name: "Gitesh Suryakant Patil",
     roleLine:
-      "AI & Data Science student building LLM systems, NLP pipelines and data tools in Python",
+      "AI & Data Science Engineer specializing in Machine Learning, Applied AI and Data Science",
     location: "Pune, Maharashtra, India",
     links: {
       github: "https://github.com/GitROG09",
@@ -11,7 +11,7 @@ export const content = {
     },
     resume: "/Gitesh_Patil_Resume.pdf",
     statusLine:
-      "Final-year B.E., graduating 2027. ML developer intern at vConstruct. Looking for a 6-month internship from January 2027 (Pune, Mumbai or remote).",
+      "Open to full-time opportunities and internships.",
   },
   about:
     "I build Python systems that use LLMs, NLP and data, from a document redaction tool on Azure OpenAI to a multi-agent system with a full test suite. I also clean and analyze real data, and I have led a two-person student team. I enjoy checking my own work: tests, review stages and failure injection.",
@@ -20,15 +20,16 @@ export const content = {
       role: "Project Intern (ML Developer)",
       organization: "vConstruct Private Limited",
       period: "Jul 2026 to Dec 2026",
+      status: "Internship completed in December 2026.",
       description:
-        "Writes the Python for a tool that redacts and pseudonymizes sensitive data in construction drawings and other construction documents, using Azure OpenAI, PyMuPDF and OCR. Includes a Streamlit review screen for human-in-the-loop review and batch runs, and quarantines failed outputs.",
+        "Wrote the Python for a tool that redacts and pseudonymizes sensitive data in construction drawings and other construction documents, using Azure OpenAI, PyMuPDF and OCR. Includes a Streamlit review screen for human-in-the-loop review and batch runs, and quarantines failed outputs.",
     },
     {
       role: "Data Analyst",
       organization: "Blood Warriors Foundation",
       period: "Jan 2026 to Mar 2026",
       description:
-        "Cleaned about 40,000 donor records in Python (Pandas, NumPy), classified them by their properties, explored the data, and delivered a dashboard and campaign reports.",
+        "Cleaned donor records in Python (Pandas, NumPy), classified them by their properties, explored the data, and delivered a dashboard and campaign reports.",
     },
     {
       role: "Power BI Intern",
@@ -46,7 +47,7 @@ export const content = {
       summary: "A multi-agent system for planning, coordinating and reviewing evidence.",
       repository: "https://github.com/GitROG09/MEDHA",
       description:
-        "A planner turns one task into specialist subtasks with dependencies. A scheduler runs them under concurrency and deadline limits. Agents coordinate through an async message bus and shared context. An evidence ledger stores claims with their source agent and assumptions, and an LLM reviewer labels each claim accepted, rejected, needs revision or unverifiable, with a bounded repair loop. Pydantic-validated outputs, retry with backoff, per-task call and token budgets. Exposed as an MCP server. Runs on Groq and Google Gemini models. Four-arm benchmark harness. 390 pytest tests with mocked providers.",
+        "A planner turns one task into specialist subtasks with dependencies. A scheduler runs them under concurrency and deadline limits. Agents coordinate through an async message bus and shared context. An evidence ledger stores claims with their source agent and assumptions, and an LLM reviewer labels each claim accepted, rejected, needs revision or unverifiable, with a bounded repair loop. Pydantic-validated outputs, retry with backoff, per-task call and token budgets. Exposed as an MCP server. Runs on Groq and Google Gemini models. Four-arm benchmark harness. Pytest tests with mocked providers.",
       stack: [
         "Python",
         "Pydantic",
@@ -69,8 +70,9 @@ export const content = {
         built: [
           "An evidence ledger stores claims with their source agent and assumptions. An LLM reviewer labels each claim accepted, rejected, needs revision or unverifiable, with a bounded repair loop.",
           "Pydantic-validated outputs, retry with backoff, per-task call and token budgets, and an MCP server.",
-          "A four-arm benchmark harness and 390 pytest tests with mocked providers. Runs on Groq and Google Gemini models.",
+          "A four-arm benchmark harness and pytest tests with mocked providers. Runs on Groq and Google Gemini models.",
         ],
+        testing: "A four-arm benchmark harness and pytest tests with mocked providers. The benchmark has not yet been run live.",
         pipeline: {
           nodes: [["Task"], ["Planner", "scheduler"], ["Specialists", "shared context"], ["Evidence ledger", "LLM reviewer"]],
           edges: [[0, 1], [1, 2], [2, 3]],
@@ -183,7 +185,7 @@ export const content = {
     "Finalist, Meta PyTorch/OpenEnv Hackathon (Scaler School of Technology)",
     "1st Place, Devclash Hackathon (team, 24-hour)",
     "Winner, National Robotics Competition (NRC), IIT Bombay",
-    "Participated in 20+ hackathons and technical competitions",
+    "Participated in hackathons and technical competitions",
   ],
   leadership: [
     "Secretary, Society for Data Science (S4DS): planned technical events including VORTEXA, coordinated student teams and faculty.",
@@ -194,6 +196,7 @@ export const content = {
     degree: "B.E. in Artificial Intelligence and Data Science",
     institution: "Dr. D. Y. Patil Institute of Technology, Pimpri, Pune",
     period: "2023 to 2027",
+    graduation: "2027",
     cgpa: "8.59/10",
     school: [
       "12th (MSBSHSE), 2023: 85%",
