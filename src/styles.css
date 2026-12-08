@@ -544,11 +544,29 @@ a {
   margin-bottom: var(--space-4);
 }
 
+.pipeline-container {
+  container-type: inline-size;
+}
+
 .pipeline-diagram {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
+}
+
+.pipeline-compact {
+  display: none;
+}
+
+@container (max-width: 340px) {
+  .pipeline-wide {
+    display: none;
+  }
+
+  .pipeline-compact {
+    display: block;
+  }
 }
 
 .pipeline-node {
@@ -559,7 +577,11 @@ a {
 .pipeline-text {
   fill: var(--color-text);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
+}
+
+.pipeline-compact .pipeline-text {
+  font-size: 14.5px;
 }
 
 .pipeline-dot,
@@ -584,7 +606,7 @@ a {
   animation-play-state: paused;
 }
 
-.pipeline-diagram[data-visible="true"] .pipeline-flow {
+.pipeline-container[data-visible="true"] .pipeline-flow {
   animation-play-state: running;
 }
 
