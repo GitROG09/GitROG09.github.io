@@ -301,139 +301,49 @@ a {
   background: radial-gradient(ellipse at 82% 35%, var(--color-glow), transparent 42%);
   content: "";
   pointer-events: none;
-  animation: ambient-drift 16s ease-in-out infinite alternate;
-  animation-play-state: paused;
-}
-
-.hero:has(.agent-graph[data-visible="true"])::before {
-  animation-play-state: running;
-}
-
-@keyframes ambient-drift {
-  from { opacity: 0.72; }
-  to { opacity: 1; }
 }
 
 .hero-content {
   width: 100%;
-}
-
-.workspace-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
+  grid-template-columns: minmax(0, 1.6fr) minmax(13rem, 0.7fr);
+  align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
 }
 
-.workspace-copy .hero-heading {
+.hero-content .hero-heading {
   max-width: none;
 }
 
-.workspace {
-  position: relative;
+.hero-index {
   min-width: 0;
-  overflow: hidden;
-  align-self: center;
-  border: 1px solid var(--color-border);
-  border-radius: 1rem;
-  background: var(--color-bg-alt);
-}
-
-.workspace-visual {
-  position: relative;
-  height: clamp(20rem, 35vw, 28rem);
-  overflow: hidden;
-  background: var(--color-bg-alt);
-}
-
-.workspace-visual::before {
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(var(--color-border) 1px, transparent 1px), linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
-  background-size: 4rem 4rem;
-  content: "";
-  opacity: 0.3;
-  pointer-events: none;
-}
-
-.workspace-visual canvas {
-  display: block;
-}
-
-.workspace-visual > .agent-graph {
-  position: relative;
-  height: 100%;
-}
-
-.workspace-graph {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-  width: 7rem;
-  opacity: 0.75;
-  pointer-events: none;
-}
-
-.workspace-overlay {
-  padding: var(--space-6);
   border-top: 1px solid var(--color-border);
-  background: var(--color-surface);
 }
 
-.workspace-overlay > .eyebrow {
-  margin-bottom: var(--space-4);
+.hero-index .eyebrow {
+  margin: var(--space-4) 0;
 }
 
-.workspace-panels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.workspace-panels a {
+.hero-index a {
   display: flex;
-  min-height: 3rem;
+  min-height: 2.75rem;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  background: var(--color-bg-alt);
-  color: var(--color-text);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
   font-size: var(--type-sm);
   line-height: 1.35;
-  transition: border-color 180ms ease-out, background-color 180ms ease-out;
+  transition: color 180ms ease-out;
 }
 
-.workspace-panels a:hover {
-  border-color: var(--color-accent);
-  background: var(--color-bg);
+.hero-index a:hover {
+  color: var(--color-text);
 }
 
-.workspace-panels a span {
+.hero-index a span {
   color: var(--color-accent-text);
-}
-
-.workspace-controls {
-  position: absolute;
-  z-index: 1;
-  top: var(--space-4);
-  left: var(--space-4);
-}
-
-.workspace-controls button {
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: 0.5rem;
-  background: var(--color-surface);
-  color: var(--color-text);
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: var(--type-xs);
-}
-
-.workspace-controls button:hover {
-  color: var(--color-text);
 }
 
 .hero-label {
@@ -502,67 +412,6 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-}
-
-.hero-graph {
-  position: absolute;
-  z-index: -1;
-  top: 3rem;
-  right: -1rem;
-  width: min(38%, 29rem);
-  pointer-events: none;
-}
-
-.agent-graph {
-  display: block;
-  width: 100%;
-  overflow: visible;
-}
-
-.graph-grid {
-  stroke: var(--color-border);
-  stroke-width: 0.6;
-  opacity: 0.5;
-}
-
-.graph-edges {
-  stroke: var(--color-muted);
-  stroke-width: 1;
-  opacity: 0.3;
-}
-
-.graph-edge-flow {
-  stroke: var(--color-accent);
-  stroke-width: 1;
-  stroke-dasharray: 4 22;
-  opacity: 0.45;
-  animation: graph-flow 8s linear infinite;
-  animation-play-state: paused;
-}
-
-.agent-graph[data-visible="true"] .graph-edge-flow {
-  animation-play-state: running;
-}
-
-@keyframes graph-flow {
-  to { stroke-dashoffset: -52; }
-}
-
-.graph-nodes {
-  fill: var(--color-bg);
-  stroke: var(--color-accent);
-  stroke-width: 1;
-}
-
-.graph-junction {
-  fill: var(--color-secondary);
-}
-
-.graph-labels {
-  fill: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.03em;
 }
 
 .selected-work {
@@ -1055,8 +904,28 @@ a {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .case-study {
-    animation: section-reveal 350ms ease-out;
+  .route-transition {
+    transform-origin: top center;
+    animation: route-depth-in 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .route-transition:focus-within {
+    animation: none;
+  }
+
+  [data-depth-visible]:not(:focus-within) {
+    transform-origin: center top;
+    animation: section-depth-in 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes route-depth-in {
+    from { opacity: 0.85; transform: perspective(1400px) translate3d(20px, 12px, -90px) rotateY(-3deg); }
+    to { opacity: 1; transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0); }
+  }
+
+  @keyframes section-depth-in {
+    from { opacity: 0.88; transform: perspective(1400px) translate3d(0, 24px, -90px) rotateX(4deg); }
+    to { opacity: 1; transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0); }
   }
 
   [data-reveal][data-revealed="true"] {
@@ -1539,31 +1408,23 @@ p {
     padding-block: var(--space-16);
   }
 
-  .workspace-hero {
-    display: grid;
+  .hero-content {
     grid-template-columns: 1fr;
   }
 
-  .workspace-visual {
-    height: 18rem;
+  .hero-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-4);
   }
 
-  .workspace-graph {
-    display: none;
+  .hero-index .eyebrow {
+    grid-column: 1 / -1;
   }
 
   .hero-heading {
     max-width: none;
     font-size: clamp(2.4rem, 8vw, 3.75rem);
-  }
-
-  .hero-graph {
-    position: relative;
-    top: auto;
-    right: auto;
-    width: min(100%, 20rem);
-    margin: var(--space-6) 0 0 auto;
-    opacity: 0.7;
   }
 
   .selected-work {
@@ -1681,16 +1542,8 @@ p {
     transform: none;
   }
 
-  .hero::before {
-    animation: none;
-  }
-
   .redact-word::after {
     display: none;
-  }
-
-  .graph-edge-flow {
-    animation: none;
   }
 
   .pipeline-flow {

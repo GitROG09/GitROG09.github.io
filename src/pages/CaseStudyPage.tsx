@@ -10,8 +10,8 @@ export function CaseStudyPage() {
   if (!project) return <Navigate to="/" replace />;
 
   return (
-    <article className="case-study">
-      <Link className="back-link" to="/#work">← Back to work</Link>
+    <article key={project.slug} className="case-study route-transition">
+      <Link className="back-link" to="/#work">← Back to projects</Link>
       <header className="case-header">
         <p className="eyebrow">CASE STUDY / {project.subtitle}</p>
         <h1>{project.name}<span className="heading-period">.</span></h1>

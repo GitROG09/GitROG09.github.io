@@ -6,8 +6,8 @@ export function SelectedWork() {
   return (
     <section className="selected-work" id="work" aria-labelledby="work-heading">
       <div className="work-heading" data-reveal>
-        <p className="eyebrow">01 / WORK</p>
-        <h2 id="work-heading">Selected work<span className="heading-period">.</span></h2>
+        <p className="eyebrow">01 / PROJECTS</p>
+        <h2 id="work-heading">Projects<span className="heading-period">.</span></h2>
       </div>
       <div className="work-list">
         {content.projects.map((project, index) => (

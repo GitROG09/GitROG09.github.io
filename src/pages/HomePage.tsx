@@ -1,13 +1,13 @@
 import { SelectedWork } from "../components/SelectedWork";
 import { PortfolioSections } from "../components/PortfolioSections";
-import { WorkspaceHero } from "../components/WorkspaceHero";
+import { Hero } from "../components/Hero";
 
-export function HomePage({ theme }: { theme: "dark" | "light" }) {
+export function HomePage() {
   return (
-    <>
-    <WorkspaceHero theme={theme} />
+    <div className="route-transition">
+    <Hero />
     <SelectedWork />
     <PortfolioSections />
-    </>
+    </div>
   );
 }

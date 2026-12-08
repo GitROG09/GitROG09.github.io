@@ -10,7 +10,7 @@ const StyleGuidePage = import.meta.env.DEV
 
 type Theme = "dark" | "light";
 const navigation = [
-  ["work", "Work"],
+  ["work", "Projects"],
   ["experience", "Experience"],
   ["about", "About"],
   ["skills", "Skills"],
@@ -60,6 +60,7 @@ export function App() {
 
   useEffect(() => {
     if (!mainRef.current || typeof IntersectionObserver === "undefined") return;
+    const main = mainRef.current;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
@@ -68,8 +69,38 @@ export function App() {
         }
       }
     }, { threshold: 0.05 });
-    mainRef.current.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    const depthObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute("data-depth-visible", "");
+          depthObserver.unobserve(entry.target);
+        }
+      }
+    });
+    const reveals = new WeakSet<Element>();
+    const sections = new WeakSet<Element>();
+    const observeContent = () => {
+      main.querySelectorAll("[data-reveal]").forEach((element) => {
+        if (!reveals.has(element)) {
+          reveals.add(element);
+          observer.observe(element);
+        }
+      });
+      main.querySelectorAll(".selected-work, .portfolio-section, .case-section").forEach((element) => {
+        if (!sections.has(element)) {
+          sections.add(element);
+          depthObserver.observe(element);
+        }
+      });
+    };
+    observeContent();
+    const mutations = new MutationObserver(observeContent);
+    mutations.observe(main, { childList: true, subtree: true });
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+      depthObserver.disconnect();
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -193,7 +224,7 @@ export function App() {
         <main id="main-content" className="site-main" ref={mainRef} tabIndex={-1}>
           <Suspense fallback={<div className="route-loading" aria-busy="true" />}>
             <Routes>
-              <Route path="/" element={<HomePage theme={theme} />} />
+              <Route path="/" element={<HomePage />} />
               <Route path="/work/:slug" element={<CaseStudyPage />} />
               {StyleGuidePage && <Route path="/style" element={<StyleGuidePage />} />}
               <Route path="*" element={<Navigate to={import.meta.env.DEV ? "/style" : "/"} replace />} />
