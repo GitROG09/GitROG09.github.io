@@ -96,12 +96,14 @@
 html {
   min-width: 320px;
   background: var(--color-bg);
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
 body {
   min-width: 320px;
   margin: 0;
+  overflow-x: clip;
   background: var(--color-bg);
   color: var(--color-text);
   font-size: var(--type-base);
@@ -450,11 +452,17 @@ html.lenis {
 
 .selected-work {
   padding: clamp(1.5rem, 4vw, 3.5rem);
+  background: transparent;
+  backdrop-filter: none;
   scroll-margin-top: 5rem;
 }
 
 .work-heading {
   margin-bottom: var(--space-12);
+  padding: var(--space-6);
+  border: 1px solid var(--color-hud-border);
+  border-radius: 1.25rem;
+  background: var(--color-hud);
 }
 
 .work-heading h2,
@@ -469,8 +477,79 @@ html.lenis {
 
 .work-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: var(--space-4);
+}
+
+.work-layout:has(.constellation-hud) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: var(--space-6);
+}
+
+.spatial-card {
+  transform-style: preserve-3d;
+}
+
+.constellation-hud {
+  position: sticky;
+  top: 5.5rem;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-hud-border);
+  border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--color-bg) 25%, transparent);
+}
+
+.constellation-surface {
+  min-height: clamp(17rem, 32vw, 25rem);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.constellation-surface:active {
+  cursor: grabbing;
+}
+
+.constellation-surface[data-ready="false"] {
+  pointer-events: none;
+}
+
+.constellation-controls {
+  position: relative;
+  padding: var(--space-4);
+  background: var(--color-hud);
+  border-top: 1px solid var(--color-hud-border);
+}
+
+.constellation-hint {
+  margin: 0 0 var(--space-3);
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: var(--type-xs);
+}
+
+.constellation-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.constellation-buttons button {
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: var(--type-xs);
+}
+
+.constellation-buttons button[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .work-card {
@@ -486,13 +565,7 @@ html.lenis {
   transition: border-color 240ms ease-out, box-shadow 240ms ease-out, transform 240ms ease-out;
 }
 
-.work-card:first-child,
-.work-card:last-child {
-  grid-column: 1 / -1;
-}
-
-.work-card:nth-child(2),
-.work-card:nth-child(3) {
+.work-layout:has(.constellation-hud) .work-card {
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
 }
@@ -502,7 +575,8 @@ html.lenis {
 }
 
 .work-card:hover,
-.work-card:focus-within {
+.work-card:focus-within,
+.work-card[data-project-active="true"] {
   border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-border));
   box-shadow: 0 1.25rem 3rem var(--color-glow);
   transform: translateY(-3px);
@@ -955,6 +1029,14 @@ html.lenis {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .hero-content:focus-within,
+  .spatial-card:focus-within,
+  .portfolio-section:focus-within {
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+
   [data-reveal][data-revealed="true"]:nth-child(2) { animation-delay: 50ms; animation-fill-mode: backwards; }
   [data-reveal][data-revealed="true"]:nth-child(3) { animation-delay: 100ms; animation-fill-mode: backwards; }
   [data-reveal][data-revealed="true"]:nth-child(4) { animation-delay: 150ms; animation-fill-mode: backwards; }
@@ -978,19 +1060,9 @@ html.lenis {
     animation: none;
   }
 
-  [data-depth-visible]:not(:focus-within) {
-    transform-origin: center top;
-    animation: section-depth-in 650ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
   @keyframes route-depth-in {
     from { opacity: 0.85; transform: perspective(1400px) translate3d(20px, 12px, -90px) rotateY(-3deg); }
     to { opacity: 1; transform: perspective(1400px) translate3d(0, 0, 0) rotateY(0); }
-  }
-
-  @keyframes section-depth-in {
-    from { opacity: 0.88; transform: perspective(1400px) translate3d(0, 24px, -90px) rotateX(4deg); }
-    to { opacity: 1; transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0); }
   }
 
   [data-reveal][data-revealed="true"] {
@@ -1487,9 +1559,13 @@ p {
     grid-template-columns: 1fr;
   }
 
-  .work-card:first-child,
-  .work-card:last-child {
-    grid-column: auto;
+  .work-layout:has(.constellation-hud) {
+    grid-template-columns: 1fr;
+  }
+
+  .constellation-hud {
+    position: relative;
+    top: auto;
   }
 
   .hero-index .eyebrow {

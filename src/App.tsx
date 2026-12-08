@@ -2,6 +2,7 @@ import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode 
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { content } from "./content";
 import { HomePage } from "./pages/HomePage";
+import { SpatialProvider, useSpatial } from "./components/SpatialContext";
 
 const CaseStudyPage = lazy(() => import("./pages/CaseStudyPage").then((module) => ({ default: module.CaseStudyPage })));
 const Scene3D = lazy(() => import("./components/Scene3D"));
@@ -11,7 +12,7 @@ const StyleGuidePage = import.meta.env.DEV
   : null;
 
 type Theme = "dark" | "light";
-class EnhancementBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+class EnhancementBoundary extends Component<{ children: ReactNode; onFailure?: () => void }, { failed: boolean }> {
   state = { failed: false };
 
   static getDerivedStateFromError() {
@@ -20,11 +21,23 @@ class EnhancementBoundary extends Component<{ children: ReactNode }, { failed: b
 
   componentDidCatch(error: Error) {
     console.warn("A visual enhancement could not be loaded; the portfolio remains available.", error);
+    this.props.onFailure?.();
   }
 
   render() {
     return this.state.failed ? null : this.props.children;
   }
+}
+
+function SpatialScene(props: { theme: Theme; reducedMotion: boolean; pathname: string }) {
+  const { setReady } = useSpatial();
+  return (
+    <EnhancementBoundary onFailure={() => setReady(false)}>
+      <Suspense fallback={null}>
+        <Scene3D {...props} />
+      </Suspense>
+    </EnhancementBoundary>
+  );
 }
 
 const navigation = [
@@ -95,27 +108,12 @@ export function App() {
         }
       }
     }, { threshold: 0.05 });
-    const depthObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.setAttribute("data-depth-visible", "");
-          depthObserver.unobserve(entry.target);
-        }
-      }
-    });
     const reveals = new WeakSet<Element>();
-    const sections = new WeakSet<Element>();
     const observeContent = () => {
       main.querySelectorAll("[data-reveal]").forEach((element) => {
         if (!reveals.has(element)) {
           reveals.add(element);
           observer.observe(element);
-        }
-      });
-      main.querySelectorAll(".selected-work, .portfolio-section, .case-section").forEach((element) => {
-        if (!sections.has(element)) {
-          sections.add(element);
-          depthObserver.observe(element);
         }
       });
     };
@@ -125,7 +123,6 @@ export function App() {
     return () => {
       mutations.disconnect();
       observer.disconnect();
-      depthObserver.disconnect();
     };
   }, [pathname]);
 
@@ -157,14 +154,15 @@ export function App() {
 
   useEffect(() => {
     const path = pathname.replace(/\/+$/, "") || "/";
-    const project = content.projects.find((item) => path === `/work/${item.slug}`);
+    const project = content.projects.find((item) => path === `/work/${item.slug}` || path === `/projects/${item.slug}`);
     const title = project
       ? `${project.name} | ${content.identity.name}`
       : import.meta.env.DEV && path === "/style"
         ? `Style guide | ${content.identity.name}`
         : `${content.identity.name} | Applied AI & Data Science`;
     const description = project?.summary ?? content.identity.roleLine;
-    const url = `https://gitrog09.github.io${path === "/" ? "/" : `${path}/`}`;
+    const canonicalPath = project ? `/work/${project.slug}` : path;
+    const url = `https://gitrog09.github.io${canonicalPath === "/" ? "/" : `${canonicalPath}/`}`;
     document.title = title;
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
     for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
@@ -189,12 +187,8 @@ export function App() {
   }, [theme]);
 
   return (
-    <>
-      <EnhancementBoundary>
-        <Suspense fallback={null}>
-          <Scene3D theme={theme} reducedMotion={reducedMotion} pathname={pathname} />
-        </Suspense>
-      </EnhancementBoundary>
+    <SpatialProvider>
+      <SpatialScene theme={theme} reducedMotion={reducedMotion} pathname={pathname} />
       <EnhancementBoundary>
         <Suspense fallback={null}>
           <ScrollMotion reducedMotion={reducedMotion} />
@@ -262,6 +256,7 @@ export function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/work/:slug" element={<CaseStudyPage />} />
+              <Route path="/projects/:slug" element={<CaseStudyPage />} />
               {StyleGuidePage && <Route path="/style" element={<StyleGuidePage />} />}
               <Route path="*" element={<Navigate to={import.meta.env.DEV ? "/style" : "/"} replace />} />
             </Routes>
@@ -273,6 +268,6 @@ export function App() {
           <span>Pune, Maharashtra, India</span>
         </footer>
       </div>
-    </>
+    </SpatialProvider>
   );
 }

@@ -34,6 +34,37 @@ export default function ScrollMotion({ reducedMotion }: { reducedMotion: boolean
   }, [pathname, hash, reducedMotion]);
 
   useEffect(() => {
+    if (reducedMotion || pathname !== "/") return;
+    const context = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".hero-content, .work-heading, .spatial-card, .portfolio-section").forEach((panel) => {
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: panel,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        })
+          .fromTo(panel,
+            { transformPerspective: 1200, z: -180, rotationX: 5, scale: 0.9, opacity: 0.55, filter: "blur(2px)" },
+            { z: 0, rotationX: 0, scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "none" })
+          .to(panel, { z: 0, scale: 1, opacity: 1, duration: 0.56, ease: "none" })
+          .to(panel, { z: 110, rotationX: -3, scale: 1.16, opacity: 0.55, filter: "blur(2px)", duration: 0.22, ease: "none" });
+        const heading = panel.querySelector("h1, h2, h3");
+        if (heading) {
+          timeline.fromTo(heading, { y: 12, z: 30 }, { y: -16, z: 45, duration: 1, ease: "none" }, 0);
+        }
+      });
+    });
+    const frame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => {
+      window.cancelAnimationFrame(frame);
+      context.revert();
+    };
+  }, [pathname, reducedMotion]);
+
+  useEffect(() => {
     if (reducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const reset = (element: HTMLElement) => {
       element.style.removeProperty("--pointer-x");

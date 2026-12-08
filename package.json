@@ -22,12 +22,12 @@
     "react-dom": "latest",
     "react-router-dom": "latest",
     "tailwindcss": "latest",
-    "three": "0.187.0"
+    "three": "0.182.0"
   },
   "devDependencies": {
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "@types/three": "0.187.0",
+    "@types/three": "0.182.0",
     "@vitejs/plugin-react": "latest",
     "typescript": "latest",
     "vite": "latest"
