@@ -1,1 +1,79 @@
-
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080B14" />
+    <meta
+      name="description"
+      content="Portfolio and work of Gitesh Suryakant Patil, an AI and Data Science student building LLM systems, NLP pipelines and data tools in Python."
+    />
+    <link rel="canonical" href="https://gitrog09.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gitrog09.github.io/" />
+    <meta property="og:site_name" content="Gitesh Suryakant Patil" />
+    <meta property="og:image" content="https://gitrog09.github.io/social-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gitesh Suryakant Patil — AI & Data Science" />
+    <meta property="og:title" content="Gitesh Suryakant Patil — AI & Data Science" />
+    <meta
+      property="og:description"
+      content="AI and Data Science student building LLM systems, NLP pipelines and data tools in Python."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://gitrog09.github.io/social-card.png" />
+    <meta name="twitter:title" content="Gitesh Suryakant Patil — AI & Data Science" />
+    <meta
+      name="twitter:description"
+      content="AI and Data Science student building LLM systems, NLP pipelines and data tools in Python."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <title>Gitesh Suryakant Patil — AI & Data Science</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Gitesh Suryakant Patil",
+        "jobTitle": "AI & Data Science student",
+        "description": "AI & Data Science student building LLM systems, NLP pipelines and data tools in Python",
+        "email": "giteshspatil905@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Pune",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/GitROG09",
+          "https://www.linkedin.com/in/gitesh-patil-507431280"
+        ]
+      }
+    </script>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("portfolio-theme");
+          const theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+          document.documentElement.dataset.theme = theme;
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", theme === "light" ? "#F4F7FC" : "#080B14");
+        } catch {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
