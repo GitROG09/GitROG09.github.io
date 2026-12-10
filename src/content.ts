@@ -73,6 +73,20 @@ export const content = {
           "A four-arm benchmark harness and pytest tests with mocked providers. Runs on Groq and Google Gemini models.",
         ],
         testing: "A four-arm benchmark harness and pytest tests with mocked providers. The benchmark has not yet been run live.",
+        architecture: {
+          revision: "d4af0e4519c7822eb005500de0f56fb8034382a5",
+          stages: [
+            [{ label: "CLI", path: "main.py" }, { label: "MCP tools", path: "mcp_server/tools.py" }],
+            [{ label: "Orchestration", path: "core/orchestrator.py" }],
+            [{ label: "Task planning", path: "core/planner.py" }],
+            [{ label: "Specialist execution", path: "core/execution_engine.py" }],
+            [{ label: "Claim extraction", path: "verification/claim_extractor.py" }],
+            [{ label: "Evidence ledger", path: "verification/evidence_ledger.py" }],
+            [{ label: "Adversarial review", path: "verification/adversarial_reviewer.py" }],
+            [{ label: "Repair and re-review", path: "verification/repair_engine.py" }],
+            [{ label: "Synthesis and report", path: "core/orchestrator.py" }],
+          ],
+        },
         pipeline: {
           nodes: [["Task"], ["Planner", "scheduler"], ["Specialists", "shared context"], ["Evidence ledger", "LLM reviewer"]],
           edges: [[0, 1], [1, 2], [2, 3]],
@@ -128,6 +142,18 @@ export const content = {
           "Led a team of two building an AI hiring intelligence platform.",
           "A Streamlit and Plotly dashboard with uploads, a leaderboard, radar charts and CSV/JSON export.",
         ],
+        architecture: {
+          revision: "67bd5844a230e518b3cbdbcd1cd1708ed80280e6",
+          stages: [
+            [{ label: "Streamlit inputs", path: "app.py" }],
+            [{ label: "Job preparation", path: "src/factories/job_factory.py" }, { label: "Candidate preparation", path: "src/factories/candidate_factory.py" }],
+            [{ label: "Semantic embeddings", path: "src/matching/semantic_matcher.py" }],
+            [{ label: "Candidate analysis", path: "src/analyzers/candidate_analyzer.py" }],
+            [{ label: "Hybrid matching", path: "src/matching/matcher.py" }],
+            [{ label: "Ranking", path: "src/core/ranking_engine.py" }],
+            [{ label: "Dashboard", path: "src/ui/leaderboard.py" }, { label: "CSV / JSON export", path: "src/core/output_writer.py" }],
+          ],
+        },
         pipeline: {
           nodes: [["Uploads"], ["Six scoring", "dimensions"], ["Weighted", "ranking"], ["Dashboard", "and export"]],
           edges: [[0, 1], [1, 2], [2, 3]],

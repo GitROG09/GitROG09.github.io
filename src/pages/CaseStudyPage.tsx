@@ -1,5 +1,6 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { PipelineDiagram } from "../components/PipelineDiagram";
+import { RepositoryArchitecture } from "../components/RepositoryArchitecture";
 import { content } from "../content";
 
 // TODO: Add project screenshots when approved assets are available.
@@ -37,9 +38,14 @@ export function CaseStudyPage() {
         </section>
         <section className="case-section" aria-labelledby="architecture-heading">
           <h2 id="architecture-heading">Architecture</h2>
-          <div className="case-diagram">
-            <p className="diagram-label">SYSTEM / FLOW</p>
-            <PipelineDiagram pipeline={project.caseStudy.pipeline} title={project.name} />
+          <div className="case-architecture">
+            {"architecture" in project.caseStudy && "repository" in project && (
+              <RepositoryArchitecture architecture={project.caseStudy.architecture} repository={project.repository} />
+            )}
+            <div className="case-diagram">
+              <p className="diagram-label">SYSTEM / FLOW</p>
+              <PipelineDiagram pipeline={project.caseStudy.pipeline} title={project.name} />
+            </div>
           </div>
         </section>
         <section className="case-section" aria-labelledby="built-heading">

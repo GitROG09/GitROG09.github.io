@@ -24,12 +24,14 @@ I build Python systems that use LLMs, NLP and data, from a document redaction to
    A planner turns one task into specialist subtasks with dependencies. A scheduler runs them under concurrency and deadline limits. Agents coordinate through an async message bus and shared context. An evidence ledger stores claims with their source agent and assumptions, and an LLM reviewer labels each claim accepted, rejected, needs revision or unverifiable, with a bounded repair loop. Pydantic-validated outputs, retry with backoff, per-task call and token budgets. Exposed as an MCP server. Runs on Groq and Google Gemini models. Four-arm benchmark harness. Pytest tests with mocked providers.
    Stack: Python, Pydantic, Pytest, MCP, async messaging, Groq, Google Gemini.
    Honest limits to show on the case study: no automatic web retrieval, the reviewer is an LLM, support rate is not accuracy, benchmark not yet run live.
+   Repository architecture (snapshot d4af0e4519c7822eb005500de0f56fb8034382a5): CLI or MCP → orchestration → task planning → dependency-aware specialist execution → claim extraction and evidence ledger → review and repair → synthesis and report.
 2. Construction Document Redaction (vConstruct internship project). No public repo.
    Finds and redacts sensitive information in construction documents, including drawings, while preserving technical content. Pseudonymization, metadata removal, post-processing verification, quarantine for failed outputs, autonomous and human-in-the-loop modes, batch processing.
    Stack: Python, Azure OpenAI, PyMuPDF, OCR, Streamlit, YAML.
 3. RecruitIQ, AI hiring intelligence platform. Team lead, team of 2. Repo: https://github.com/GitROG09/RecruitIQ
    Hybrid ranking engine scoring candidates on six dimensions (experience, skills, career, behavior, recruiter signals, semantic similarity from Sentence Transformers embeddings) combined by adjustable weights, with an explainable score breakdown. Streamlit and Plotly dashboard with uploads, leaderboard, radar charts and CSV/JSON export.
    Stack: Python, Sentence Transformers, Scikit-learn, Pandas, Streamlit, Plotly.
+   Repository architecture (snapshot 67bd5844a230e518b3cbdbcd1cd1708ed80280e6): Streamlit inputs → job and candidate preparation → semantic embeddings → candidate analysis → hybrid matching → ranking → dashboard and CSV/JSON export.
 4. Construction Drawing Classifier (vConstruct Hackathon 2026, 2nd place). No public repo.
    Built solo in 12 hours. Classifies drawing PDFs into six disciplines with a confidence score, and redacts names, phone numbers, email IDs, project IDs and internal references.
    Stack: Python, NLP, NER, Regex, PDF processing.
