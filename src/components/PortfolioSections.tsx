@@ -10,7 +10,7 @@ function SectionHeading({ id, label, title }: { id: string; label: string; title
 }
 
 export function PortfolioSections() {
-  const { identity, about, experience, skills, achievements, leadership, education } = content;
+  const { identity, experience, skills, achievements, leadership, education } = content;
 
   return (
     <>
@@ -32,13 +32,8 @@ export function PortfolioSections() {
         </ol>
       </section>
 
-      <section className="portfolio-section" id="about" aria-labelledby="about-heading">
-        <SectionHeading id="about-heading" label="03 / ABOUT" title="About" />
-        <p className="about-copy" data-reveal>{about}</p>
-      </section>
-
       <section className="portfolio-section" id="skills" aria-labelledby="skills-heading">
-        <SectionHeading id="skills-heading" label="04 / CAPABILITIES" title="Skills" />
+        <SectionHeading id="skills-heading" label="03 / CAPABILITIES" title="Skills" />
         <div className="capability-map">
           {Object.entries(skills).map(([group, items]) => (
             <div className="capability-group" key={group} data-reveal>
@@ -52,7 +47,7 @@ export function PortfolioSections() {
       </section>
 
       <section className="portfolio-section" id="achievements" aria-labelledby="achievements-heading">
-        <SectionHeading id="achievements-heading" label="05 / RECOGNITION" title="Achievements" />
+        <SectionHeading id="achievements-heading" label="04 / RECOGNITION" title="Achievements" />
         <ul className="achievement-list">
           {achievements.map((achievement) => (
             <li key={achievement} data-reveal>
@@ -64,7 +59,7 @@ export function PortfolioSections() {
       </section>
 
       <section className="portfolio-section" id="leadership" aria-labelledby="leadership-heading">
-        <SectionHeading id="leadership-heading" label="06 / LEADERSHIP" title="Leadership" />
+        <SectionHeading id="leadership-heading" label="05 / LEADERSHIP" title="Leadership" />
         <div className="leadership-list">
           {leadership.map((entry) => {
             const [role, ...description] = entry.split(": ");
@@ -79,7 +74,7 @@ export function PortfolioSections() {
       </section>
 
       <section className="portfolio-section" id="education" aria-labelledby="education-heading">
-        <SectionHeading id="education-heading" label="07 / EDUCATION" title="Education" />
+        <SectionHeading id="education-heading" label="06 / EDUCATION" title="Education" />
         <div className="education-content" data-reveal>
           <p className="timeline-date">{education.period}</p>
           <div>
@@ -94,7 +89,7 @@ export function PortfolioSections() {
       </section>
 
       <section className="portfolio-section contact-section" id="contact" aria-labelledby="contact-heading">
-        <SectionHeading id="contact-heading" label="08 / CONTACT" title="Contact" />
+        <SectionHeading id="contact-heading" label="07 / CONTACT" title="Contact" />
         <div className="contact-content" data-reveal>
           <a className="contact-email" href={`mailto:${identity.links.email}`}>{identity.links.email}</a>
           <div className="contact-links">

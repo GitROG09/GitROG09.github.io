@@ -86,15 +86,16 @@ function Journey({ theme, pathname }: Omit<SceneProps, "reducedMotion">) {
     const measure = () => {
       const top = (element: Element) => element.getBoundingClientRect().top + window.scrollY;
       const work = document.getElementById("work");
-      const about = document.getElementById("about");
+      const skills = document.getElementById("skills");
       const contact = document.getElementById("contact");
-      if (!work || !about || !contact) {
+      if (!work || !skills || !contact) {
         motion.current.marks = [0, 1, 2, 3, 4];
         return;
       }
       const workTop = top(work);
       const workEnd = Math.max(workTop + 1, top(work) + work.clientHeight - window.innerHeight * 0.8);
-      motion.current.marks = [0, workTop, workEnd, Math.max(workEnd + 1, top(about)), Math.max(top(about) + 1, top(contact))];
+      const skillsTop = Math.max(workEnd + 1, top(skills));
+      motion.current.marks = [0, workTop, workEnd, skillsTop, Math.max(skillsTop + 1, top(contact))];
     };
     measure();
     const trigger = ScrollTrigger.create({

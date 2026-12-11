@@ -43,7 +43,6 @@ function SpatialScene(props: { theme: Theme; reducedMotion: boolean; pathname: s
 const navigation = [
   ["work", "Projects"],
   ["experience", "Experience"],
-  ["about", "About"],
   ["skills", "Skills"],
   ["achievements", "Achievements"],
   ["education", "Education"],

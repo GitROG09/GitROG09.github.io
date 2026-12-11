@@ -1182,14 +1182,6 @@ html.lenis {
   border-bottom: 1px solid var(--color-border);
 }
 
-.about-copy {
-  max-width: 42rem;
-  margin: 0;
-  color: var(--color-muted);
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
-  line-height: 1.8;
-}
-
 .achievement-marker {
   width: 0.5rem;
   height: 0.5rem;
